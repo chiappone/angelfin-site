@@ -45,8 +45,8 @@
 </main><footer class="footer"><div class="wrap"><div class="footer-main"><div><a class="brand" href="#top"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Angel<span class="fin">Fin</span></span></a><p>Community-powered content filtering for the movies you already love.</p></div><div class="footer-links"><a href="#plugin">Plugin</a><a href="#community">Community</a><a href="#timeline-preview">Timeline</a><a href="#faq">FAQ</a><a href="https://github.com/chiappone/angelfin-plugin">GitHub</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> AngelFin.</span><span>Independent project · Not affiliated with Jellyfin, Plex or Moonfin.</span></div></div></footer>
 <script>
 // Set this to the verified deployed Community URL when it becomes available.
-const COMMUNITY_URL = '';
-if (COMMUNITY_URL) { const link = document.getElementById('community-link'); link.href=COMMUNITY_URL; link.innerHTML='Open AngelFin Community <svg class="icon"><use href="#i-arrow"/></svg>'; }
+const COMMUNITY_URL = 'https://angelfin-community.vercel.app';
+if (COMMUNITY_URL) { const link = document.getElementById('community-link'); link.href=COMMUNITY_URL; link.target='_blank'; link.rel='noopener'; link.innerHTML='Open AngelFin Community <svg class="icon"><use href="#i-arrow"/></svg>'; }
 const menu = document.querySelector('.menu'), nav = document.getElementById('navlinks');
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open menu');}
 menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close menu');}});
