@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jellyfin Content Filtering with AngelFin</title>
+<meta name="description" content="Add content filtering to Jellyfin with AngelFin: mute profanity, skip unwanted scenes, and use community-made filters on your self-hosted library.">
+<link rel="canonical" href="https://angelfin.app/jellyfin-content-filter/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="Jellyfin Content Filtering with AngelFin">
+<meta property="og:description" content="Add content filtering to Jellyfin with AngelFin: mute profanity, skip unwanted scenes, and use community-made filters on your self-hosted library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://angelfin.app/jellyfin-content-filter/">
+<meta property="og:site_name" content="AngelFin">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://angelfin.app/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AngelFin — Your movies. Your rules. Content filtering for Jellyfin.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jellyfin Content Filtering with AngelFin">
+<meta name="twitter:description" content="Add content filtering to Jellyfin with AngelFin: mute profanity, skip unwanted scenes, and use community-made filters on your self-hosted library.">
+<meta name="twitter:image" content="https://angelfin.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="AngelFin — Your movies. Your rules. Content filtering for Jellyfin.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://angelfin.app/jellyfin-content-filter/#webpage",
+      "url": "https://angelfin.app/jellyfin-content-filter/",
+      "name": "Jellyfin Content Filtering with AngelFin",
+      "description": "Add content filtering to Jellyfin with AngelFin: mute profanity, skip unwanted scenes, and use community-made filters on your self-hosted library.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://angelfin.app/#website"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://angelfin.app/#softwareapplication",
+        "name": "AngelFin",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Linux, Windows, macOS or Docker (self-hosted Jellyfin 12.4 server)",
+        "url": "https://angelfin.app/",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      "breadcrumb": {
+        "@id": "https://angelfin.app/jellyfin-content-filter/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://angelfin.app/assets/og-image.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "AngelFin — Your movies. Your rules. Content filtering for Jellyfin."
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://angelfin.app/jellyfin-content-filter/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://angelfin.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Jellyfin Content Filter",
+          "item": "https://angelfin.app/jellyfin-content-filter/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 48 48"><path d="M4 13c8.5 0 15 3.6 20 10C29 16.6 35.5 13 44 13c-2 10.1-8.7 17.4-17.5 20.5L24 41l-2.5-7.5C12.7 30.4 6 23.1 4 13Z" fill="#8ff0d3"/><path d="M9 17c6.6 2 11.5 6 15 12 3.5-6 8.4-10 15-12" fill="none" stroke="#0b1020" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="8" rx="8" ry="3" stroke="#b8adff" fill="none" stroke-width="2.4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.5-3.5 7.4-8 9-4.5-1.6-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="m4 5 12 7-12 7V5Zm15 0v14"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="17" r="2" fill="currentColor"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 3v6m8-6v6M5 9h14v2a7 7 0 0 1-14 0V9Zm7 9v3"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01m4-10h6m-6 10h6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-6-2.5M15 22v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 7 4.4 4.4 0 0 0 18.3 3S17.2 2.7 15 4.3a12.3 12.3 0 0 0-6 0C6.8 2.7 5.7 3 5.7 3A4.4 4.4 0 0 0 5.6 7a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 18.6V22"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l14-8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h4v16H7zm7 0h4v16h-4z"/></symbol>
+</defs></svg>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="AngelFin home"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Angel<span class="fin">Fin</span></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="Main navigation">
+      <a href="/#features">Features</a>
+      <a href="/#how-it-works">How it works</a>
+      <a href="/installation/">Installation</a>
+      <a href="/faq/">FAQ</a>
+      <a href="https://community.angelfin.app/" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="source-link" href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener" aria-label="AngelFin plugin on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="btn btn-primary btn-small" href="/installation/">Get started <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Jellyfin Content Filter</li></ol></nav>
+    <div class="eyebrow">Jellyfin content filter</div>
+    <h1>Jellyfin content filtering,<br>on your terms</h1>
+    <p class="lede">AngelFin is a content filter plugin for Jellyfin. It mutes unwanted dialogue and skips selected scenes during playback using timestamped filters you control — and it never changes your media files.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Get the plugin on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-secondary" href="/installation/"> Read the installation guide </a>
+    </div>
+    <div class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Free and open source · Jellyfin 12.4 · No file edits</div>
+  </div>
+</section>
+<div class="section page-body">
+  <div class="wrap article-grid">
+    <article class="prose">
+<h2>What AngelFin filters</h2>
+<p>AngelFin works on top of the movies already in your Jellyfin library. When you play a title with a matching filter, the plugin follows the playback position and issues mute or seek commands at the filter's timestamps. What gets muted or skipped depends on three things: the coverage of the filter, the categories you enable, and the preferences of the Jellyfin user who is watching.</p>
+<p>A filter can cover language and profanity, sexual dialogue, sex or nudity, violence and other categories, each with severity levels. AngelFin's default behavior treats language and sexual dialogue as candidates for muting, and visual content such as nudity or graphic scenes as candidates for skipping. Actions can be changed per category and per viewer: mute, skip, ignore, or report only.</p>
+
+<h2>How content filtering works in Jellyfin</h2>
+<h3>Match the edition before the timestamps</h3>
+<p>Timestamps only work if they refer to the same cut of the film. AngelFin matches a movie using Jellyfin's TMDB or IMDb IDs plus runtime, and compares the filter's edition details with your library item. A confident match is bound and can be enforced. An uncertain one waits in the Bindings view and stays out of enforcement until someone accepts it.</p>
+<h3>Plan the mute and the skip</h3>
+<p>The plugin's playback planner turns filter entries into actions. Language becomes a short mute followed by an unmute, so the scene and its visuals continue. Scene skips become a seek past the entry's end, after which playback resumes. Overlapping entries and short clusters are planned together, with cumulative caps on how much can be muted or skipped in a session. Commands reach the player through Jellyfin's client APIs, which is why behavior depends on the client you watch with. Moonfin on macOS and Android TV has been the initial validation target.</p>
+<h3>Show the work</h3>
+<p>AngelFin keeps a local record of what it did. The Filters view lists loaded filters and coverage by category, Bindings holds uncertain edition matches, Preferences stores per-user modes, and Activity records recent mute and skip decisions. In report-only mode you can see what would happen without any playback command being sent. The <a href="/parental-controls/">parental controls guide</a> walks through a report-only setup for a family.</p>
+
+<h2 id="community-filters">Where filters come from</h2>
+<p>Filters come from two places. Local filters are documents you keep on your Jellyfin server. Community filters come from <a href="https://community.angelfin.app/" target="_blank" rel="noopener">AngelFin Community</a>, a shared registry where people discover, review, edit and share filter metadata. The plugin looks up matching filters, downloads the relevant revision into its local cache, and keeps using that cached revision if the registry is unreachable.</p>
+<p>AngelFin also includes a filter generation pipeline that runs inside the plugin. It can draft an entry set from a movie's subtitles using wordlist classification, with optional AI analysis stages that use a model endpoint you configure. Generation is started explicitly for one movie from the Generate Filters view; current builds require a Community connection and publish-scoped device token for that workflow. Drafts are validated before use, and the media itself is never re-encoded.</p>
+
+<h2>What AngelFin is not</h2>
+<ul>
+  <li><strong>Not a media editor.</strong> It never cuts, trims, re-encodes or replaces your movie files.</li>
+  <li><strong>Not a streaming service.</strong> It doesn't supply films; it filters titles already in your library.</li>
+  <li><strong>Not account-level parental control.</strong> It filters inside a movie while it plays; it doesn't decide which libraries or ratings a Jellyfin account can open. See <a href="/parental-controls/">how the two layers fit together</a>.</li>
+  <li><strong>Not a Plex or Emby plugin.</strong> Jellyfin 12.4 is the only supported platform today.</li>
+  <li><strong>Not a guarantee.</strong> Coverage, edition matching and client behavior all affect results. Incomplete categories are labelled rather than assumed safe.</li>
+</ul>
+<div class="note-box"><p><strong>Development status:</strong> AngelFin is under active development and installs from the project's own plugin repository rather than the official Jellyfin catalog. Playback has been validated primarily with Moonfin; support and timing accuracy vary by client.</p></div>
+
+<h2>Try it on your own server</h2>
+<p>Installation takes a few steps on a Jellyfin 12.4 server: add the AngelFin plugin repository, install the plugin, restart, and connect it to Community with a device token. Start one user in report-only mode, then review Activity and accept any uncertain edition matches before enforcing filters for the household.</p>
+<div class="prose-cta">
+  <a class="btn btn-primary" href="/installation/">Read the installation guide <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  <a class="btn btn-secondary" href="/jellyfin-profanity-filter/">How profanity muting works</a>
+</div>
+    </article>
+<aside class="page-aside" aria-label="At a glance and related pages">
+  <div class="aside-card">
+    <p class="aside-title">At a glance</p>
+    <ul class="aside-list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Free and open source (MIT)</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Requires Jellyfin 12.4</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Original media files untouched</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Per-user categories and severity</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Edition-aware filter matching</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Moonfin is the first validation target</li></ul>
+  </div>
+  <nav class="aside-card" aria-label="Related pages">
+    <p class="aside-title">Keep reading</p>
+    <div class="aside-links"><a href="/jellyfin-profanity-filter/">Profanity muting in Jellyfin <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/vidangel-alternative/">Self-hosted VidAngel alternative <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/parental-controls/">Parental controls for families <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/installation/">Installation guide <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/faq/">Frequently asked questions <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </nav>
+</aside>
+
+  </div>
+</div>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="eyebrow" style="justify-content:center">Your media. Your choice.</div>
+      <h2>See what AngelFin does on your library.</h2>
+      <p>Add the plugin to a Jellyfin 12.4 server, try report-only mode on one movie, and check the results against your own eye.</p>
+      <div class="hero-ctas"><a class="btn btn-primary" href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Get the plugin on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-secondary" href="/installation/"> Installation guide </a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="/" aria-label="AngelFin home"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Angel<span class="fin">Fin</span></span></a>
+        <p>Community-powered content filtering for the movies you already love.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-col" aria-label="Features">
+          <span class="footer-heading">Features</span>
+          <a href="/jellyfin-content-filter/">Jellyfin content filter</a>
+          <a href="/jellyfin-profanity-filter/">Profanity filter for Jellyfin</a>
+          <a href="/parental-controls/">Parental controls for families</a>
+          <a href="/vidangel-alternative/">VidAngel alternative</a>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <span class="footer-heading">Resources</span>
+          <a href="/installation/">Installation guide</a>
+          <a href="/faq/">Frequently asked questions</a>
+          <a href="/#timeline-preview">Playback timeline preview</a>
+          <a href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener">Plugin on GitHub</a>
+          <a href="https://github.com/chiappone/angelfin-plugin/releases" target="_blank" rel="noopener">Releases</a>
+        </nav>
+        <nav class="footer-col" aria-label="Project">
+          <span class="footer-heading">Project</span>
+          <a href="https://community.angelfin.app/" target="_blank" rel="noopener">AngelFin Community</a>
+          <a href="https://github.com/chiappone/angelfin-plugin#readme" target="_blank" rel="noopener">Plugin documentation</a>
+          <a href="https://github.com/chiappone/angelfin-plugin/blob/main/docs/ARCHITECTURE-v2.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/chiappone/angelfin-plugin/issues" target="_blank" rel="noopener">Issues &amp; development</a>
+          <a href="https://github.com/chiappone/angelfin-site" target="_blank" rel="noopener">Website source</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> AngelFin.</span>
+      <span>Independent project · Not affiliated with Jellyfin, Plex, Moonfin or VidAngel.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

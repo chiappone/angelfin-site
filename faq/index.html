@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AngelFin FAQ – Jellyfin Content Filtering Questions</title>
+<meta name="description" content="Answers about AngelFin: how Jellyfin profanity filtering works, whether it's free, how community filters work, file safety, TV support, Plex, and installation.">
+<link rel="canonical" href="https://angelfin.app/faq/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="AngelFin FAQ – Jellyfin Content Filtering Questions">
+<meta property="og:description" content="Answers about AngelFin: how Jellyfin profanity filtering works, whether it's free, how community filters work, file safety, TV support, Plex, and installation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://angelfin.app/faq/">
+<meta property="og:site_name" content="AngelFin">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://angelfin.app/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AngelFin — Your movies. Your rules. Content filtering for Jellyfin.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AngelFin FAQ – Jellyfin Content Filtering Questions">
+<meta name="twitter:description" content="Answers about AngelFin: how Jellyfin profanity filtering works, whether it's free, how community filters work, file safety, TV support, Plex, and installation.">
+<meta name="twitter:image" content="https://angelfin.app/assets/og-image.png">
+<meta name="twitter:image:alt" content="AngelFin — Your movies. Your rules. Content filtering for Jellyfin.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://angelfin.app/faq/#webpage",
+      "url": "https://angelfin.app/faq/",
+      "name": "AngelFin FAQ – Jellyfin Content Filtering Questions",
+      "description": "Answers about AngelFin: how Jellyfin profanity filtering works, whether it's free, how community filters work, file safety, TV support, Plex, and installation.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://angelfin.app/#website"
+      },
+      "about": {
+        "@type": "SoftwareApplication",
+        "@id": "https://angelfin.app/#softwareapplication",
+        "name": "AngelFin",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Linux, Windows, macOS or Docker (self-hosted Jellyfin 12.4 server)",
+        "url": "https://angelfin.app/",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      "breadcrumb": {
+        "@id": "https://angelfin.app/faq/#breadcrumb"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://angelfin.app/assets/og-image.png",
+        "width": 1200,
+        "height": 630,
+        "caption": "AngelFin — Your movies. Your rules. Content filtering for Jellyfin."
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is AngelFin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AngelFin is a community-powered content filtering platform for Jellyfin. It has two parts: a Jellyfin server plugin that mutes dialogue or skips scenes during playback using timestamped filters, and AngelFin Community, where people find, review, edit and share filter metadata. AngelFin works with the media already in your own Jellyfin library and never modifies the original files. The plugin is under active development, and playback has been validated primarily with Moonfin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I filter profanity in Jellyfin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the AngelFin plugin on your Jellyfin 12.4 server, connect it to AngelFin Community or load a local filter, and select language as a category for the viewer. When a movie with an edition-compatible filter plays, the plugin uses the filter's timestamps to mute audio during flagged dialogue and unmute when the moment passes, while the picture keeps playing. Start with report-only mode if you want to review what would be muted before any audio changes; client support and timing vary, so check the Activity view after your first session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can AngelFin skip inappropriate movie scenes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, when a compatible filter covers the scene and your preferences allow skipping. Visual categories such as sex or nudity and violence are stored as timestamped entries; when playback reaches one, the plugin seeks past the segment and resumes after it. If an edition or audio-language match is uncertain, AngelFin withholds enforcement instead of risking timestamps from a different cut. Coverage depends on the filter and is shown per category as complete, partial or not analyzed, so skipping is never guaranteed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are all unwanted scenes guaranteed to be filtered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Coverage depends on filter quality, edition matching, client capabilities and which categories were analyzed. AngelFin shows incomplete coverage rather than assuming a category is safe, keeps unconfirmed edition matches in report-only, and may withhold enforcement when trust is low. It is a viewing aid, not a guarantee that a movie is suitable for every viewer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Jellyfin clients are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Moonfin on macOS and Android TV has been the initial validation target for mute and seek. Other Jellyfin clients have not been broadly verified, and behavior depends on how each client handles mute and seek commands and reports playback position. Audio passthrough and multi-client scenarios need further compatibility testing; check the plugin repository for current status."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a GPU or an AI subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not to use filters that already exist. The plugin can match and play compatible local or Community filters without a GPU or any AI service. AngelFin's generation pipeline is being developed and includes a wordlist-only path plus optional AI stages that use an endpoint you configure. No hosted inference or AI subscription is included with the plugin."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AngelFin modify my movie files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AngelFin does not cut, trim, re-encode or replace your movies. The plugin sends mute and seek commands to compatible Jellyfin clients during playback. Your original media files stay exactly as they were."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do community filters work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A filter is a document of timestamped entries plus metadata such as matching Jellyfin, TMDB or IMDb IDs, runtime, edition, category, severity and the action to take. AngelFin Community is the shared registry where people discover, review, edit and share these filter documents. The plugin matches a movie in your library to an edition-compatible filter, caches revisions locally and asks you to accept uncertain edition matches before enforcement. Community stores metadata only — not movies, subtitles, audio or Trickplay images — and individual filters may carry their own license and provenance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AngelFin require an internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for all of playback. Filter revisions that are already cached locally can be used when the Community registry is unreachable; the plugin flags them as stale and continues. An internet connection is needed to reach AngelFin Community for lookups, account sign-in and publishing, and optional AI-assisted generation stages need a configured model endpoint. An active playback session does not switch filter revisions mid-playback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AngelFin upload my movies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The plugin's library inventory, matching and playback stay on your Jellyfin server. Registry queries send only the identifiers needed to look up filters, not your library inventory, file paths or media. Community is designed to store filter documents and revisions, not movies, source audio, subtitles or Trickplay images. One exception to know about: if you configure an external AI provider for generation workflows, analysis inputs such as subtitle text or Trickplay frames may be sent to that provider."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AngelFin support television shows?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not as a supported workflow today. AngelFin's current filtering and generation workflow is movie-focused: matching uses movie identities and runtime, and the Generate Filters picker lists movies only. The plugin's library inventory can see other Jellyfin item types and the filter format itself is not inherently movie-only, but episode-level matching and generation should not be relied on yet."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AngelFin work with Plex?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Jellyfin 12.4 is the current and only supported platform. The timestamped filter format could enable other integrations in the future, but Plex and Emby support is not implemented or promised."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AngelFin free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The plugin is free and open source under the MIT License. The core experience — plugin playback, browsing and reusing community filters, and creating and sharing filter metadata — is designed to be free-first. Optional paid assisted filter generation is a future possibility, not available today, and it would never be required for playback. Your Jellyfin server, storage and media have their own usual costs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AngelFin an alternative to VidAngel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AngelFin is a self-hosted alternative for a different setup. VidAngel is a commercial filtered-streaming service; AngelFin filters the movies you already own in Jellyfin and does not provide any titles. If you run your own Jellyfin server and want community-shared filters, per-user preferences and no permanent edits, AngelFin is built for that. The VidAngel alternative comparison covers both approaches in more detail."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I install AngelFin?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need Jellyfin 12.4. In Jellyfin, open Dashboard → Plugins → Repositories, add the AngelFin repository at https://chiappone.github.io/angelfin-plugin/manifest.json, then open Plugins → Catalog, find AngelFin under General, install it and restart Jellyfin. Next, open Dashboard → Plugins → AngelFin and configure AngelFin Settings → Connection with a Community device token. Manual zip installation and the source build are covered in the installation guide."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is AngelFin available now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AngelFin is in active development. The plugin can be installed from the project's own repository today, but it is not in the official Jellyfin catalog; core playback, matching, preferences and caching are implemented, and generation and Community workflows are still evolving. See the plugin repository for the current version, tested capabilities and known limitations."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://angelfin.app/faq/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://angelfin.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FAQ",
+          "item": "https://angelfin.app/faq/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 48 48"><path d="M4 13c8.5 0 15 3.6 20 10C29 16.6 35.5 13 44 13c-2 10.1-8.7 17.4-17.5 20.5L24 41l-2.5-7.5C12.7 30.4 6 23.1 4 13Z" fill="#8ff0d3"/><path d="M9 17c6.6 2 11.5 6 15 12 3.5-6 8.4-10 15-12" fill="none" stroke="#0b1020" stroke-width="2" stroke-linecap="round"/><ellipse cx="24" cy="8" rx="8" ry="3" stroke="#b8adff" fill="none" stroke-width="2.4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.5-3.5 7.4-8 9-4.5-1.6-8-4.5-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 4 5 6m0-6-5 6"/></symbol><symbol id="i-skip" viewBox="0 0 24 24"><path d="m4 5 12 7-12 7V5Zm15 0v14"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6m8 4v6"/><circle cx="8" cy="7" r="2" fill="currentColor"/><circle cx="16" cy="17" r="2" fill="currentColor"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m1-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/></symbol><symbol id="i-plug" viewBox="0 0 24 24"><path d="M8 3v6m8-6v6M5 9h14v2a7 7 0 0 1-14 0V9Zm7 9v3"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01m4-10h6m-6 10h6"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.2-4-2-6-2.5M15 22v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 7 4.4 4.4 0 0 0 18.3 3S17.2 2.7 15 4.3a12.3 12.3 0 0 0-6 0C6.8 2.7 5.7 3 5.7 3A4.4 4.4 0 0 0 5.6 7a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A3 3 0 0 0 9 18.6V22"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l14-8Z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h4v16H7zm7 0h4v16h-4z"/></symbol>
+</defs></svg>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="/" aria-label="AngelFin home"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Angel<span class="fin">Fin</span></span></a>
+    <nav class="nav-links" id="navlinks" aria-label="Main navigation">
+      <a href="/#features">Features</a>
+      <a href="/#how-it-works">How it works</a>
+      <a href="/installation/">Installation</a>
+      <a href="/faq/" aria-current="page">FAQ</a>
+      <a href="https://community.angelfin.app/" target="_blank" rel="noopener">Community</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="source-link" href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener" aria-label="AngelFin plugin on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="btn btn-primary btn-small" href="/installation/">Get started <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">FAQ</li></ol></nav>
+    <div class="eyebrow">Frequently asked questions</div>
+    <h1>AngelFin FAQ</h1>
+    <p class="lede">Straight answers about what AngelFin does, what it does not do, how filtering and community filters work, and what it takes to install the plugin on your own Jellyfin server.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Get the plugin on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-secondary" href="/installation/"> Installation guide </a>
+    </div>
+    <div class="hero-note"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg> Short, current answers · Verified against the plugin implementation</div>
+  </div>
+</section>
+<div class="section page-body">
+  <div class="wrap article-grid">
+    <article class="prose">
+<h2 class="faq-section-title">About AngelFin</h2>
+<section class="qa">
+  <h3 class="qa-q">What is AngelFin?</h3>
+  <div class="qa-answer"><p>AngelFin is a community-powered content filtering platform for Jellyfin. It has two parts: a Jellyfin server plugin that mutes dialogue or skips scenes during playback using timestamped filters, and AngelFin Community, where people find, review, edit and share filter metadata. AngelFin works with the media already in your own Jellyfin library and never modifies the original files. The plugin is under active development, and playback has been validated primarily with Moonfin.</p></div>
+</section>
+
+<h2 class="faq-section-title">Filtering and playback</h2>
+<section class="qa">
+  <h3 class="qa-q">How do I filter profanity in Jellyfin?</h3>
+  <div class="qa-answer"><p>Install the AngelFin plugin on your Jellyfin 12.4 server, connect it to AngelFin Community or load a local filter, and select language as a category for the viewer. When a movie with an edition-compatible filter plays, the plugin uses the filter's timestamps to mute audio during flagged dialogue and unmute when the moment passes, while the picture keeps playing. Start with report-only mode if you want to review what would be muted before any audio changes; client support and timing vary, so check the Activity view after your first session.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Can AngelFin skip inappropriate movie scenes?</h3>
+  <div class="qa-answer"><p>Yes, when a compatible filter covers the scene and your preferences allow skipping. Visual categories such as sex or nudity and violence are stored as timestamped entries; when playback reaches one, the plugin seeks past the segment and resumes after it. If an edition or audio-language match is uncertain, AngelFin withholds enforcement instead of risking timestamps from a different cut. Coverage depends on the filter and is shown per category as complete, partial or not analyzed, so skipping is never guaranteed.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Are all unwanted scenes guaranteed to be filtered?</h3>
+  <div class="qa-answer"><p>No. Coverage depends on filter quality, edition matching, client capabilities and which categories were analyzed. AngelFin shows incomplete coverage rather than assuming a category is safe, keeps unconfirmed edition matches in report-only, and may withhold enforcement when trust is low. It is a viewing aid, not a guarantee that a movie is suitable for every viewer.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Which Jellyfin clients are supported?</h3>
+  <div class="qa-answer"><p>Moonfin on macOS and Android TV has been the initial validation target for mute and seek. Other Jellyfin clients have not been broadly verified, and behavior depends on how each client handles mute and seek commands and reports playback position. Audio passthrough and multi-client scenarios need further compatibility testing; check the plugin repository for current status.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Do I need a GPU or an AI subscription?</h3>
+  <div class="qa-answer"><p>Not to use filters that already exist. The plugin can match and play compatible local or Community filters without a GPU or any AI service. AngelFin's generation pipeline is being developed and includes a wordlist-only path plus optional AI stages that use an endpoint you configure. No hosted inference or AI subscription is included with the plugin.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Does AngelFin modify my movie files?</h3>
+  <div class="qa-answer"><p>No. AngelFin does not cut, trim, re-encode or replace your movies. The plugin sends mute and seek commands to compatible Jellyfin clients during playback. Your original media files stay exactly as they were.</p></div>
+</section>
+
+<h2 class="faq-section-title">Filters, privacy and data</h2>
+<section class="qa">
+  <h3 class="qa-q">How do community filters work?</h3>
+  <div class="qa-answer"><p>A filter is a document of timestamped entries plus metadata such as matching Jellyfin, TMDB or IMDb IDs, runtime, edition, category, severity and the action to take. AngelFin Community is the shared registry where people discover, review, edit and share these filter documents. The plugin matches a movie in your library to an edition-compatible filter, caches revisions locally and asks you to accept uncertain edition matches before enforcement. Community stores metadata only — not movies, subtitles, audio or Trickplay images — and individual filters may carry their own license and provenance.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Does AngelFin require an internet connection?</h3>
+  <div class="qa-answer"><p>Not for all of playback. Filter revisions that are already cached locally can be used when the Community registry is unreachable; the plugin flags them as stale and continues. An internet connection is needed to reach AngelFin Community for lookups, account sign-in and publishing, and optional AI-assisted generation stages need a configured model endpoint. An active playback session does not switch filter revisions mid-playback.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Does AngelFin upload my movies?</h3>
+  <div class="qa-answer"><p>No. The plugin's library inventory, matching and playback stay on your Jellyfin server. Registry queries send only the identifiers needed to look up filters, not your library inventory, file paths or media. Community is designed to store filter documents and revisions, not movies, source audio, subtitles or Trickplay images. One exception to know about: if you configure an external AI provider for generation workflows, analysis inputs such as subtitle text or Trickplay frames may be sent to that provider.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Does AngelFin support television shows?</h3>
+  <div class="qa-answer"><p>Not as a supported workflow today. AngelFin's current filtering and generation workflow is movie-focused: matching uses movie identities and runtime, and the Generate Filters picker lists movies only. The plugin's library inventory can see other Jellyfin item types and the filter format itself is not inherently movie-only, but episode-level matching and generation should not be relied on yet.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Does AngelFin work with Plex?</h3>
+  <div class="qa-answer"><p>No. Jellyfin 12.4 is the current and only supported platform. The timestamped filter format could enable other integrations in the future, but Plex and Emby support is not implemented or promised.</p></div>
+</section>
+
+<h2 class="faq-section-title">Pricing, availability and installation</h2>
+<section class="qa">
+  <h3 class="qa-q">Is AngelFin free?</h3>
+  <div class="qa-answer"><p>The plugin is free and open source under the MIT License. The core experience — plugin playback, browsing and reusing community filters, and creating and sharing filter metadata — is designed to be free-first. Optional paid assisted filter generation is a future possibility, not available today, and it would never be required for playback. Your Jellyfin server, storage and media have their own usual costs.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Is AngelFin an alternative to VidAngel?</h3>
+  <div class="qa-answer"><p>AngelFin is a self-hosted alternative for a different setup. VidAngel is a commercial filtered-streaming service; AngelFin filters the movies you already own in Jellyfin and does not provide any titles. If you run your own Jellyfin server and want community-shared filters, per-user preferences and no permanent edits, AngelFin is built for that. The <a href="/vidangel-alternative/">VidAngel alternative comparison</a> covers both approaches in more detail.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">How do I install AngelFin?</h3>
+  <div class="qa-answer"><p>You need Jellyfin 12.4. In Jellyfin, open Dashboard → Plugins → Repositories, add the AngelFin repository at https://chiappone.github.io/angelfin-plugin/manifest.json, then open Plugins → Catalog, find AngelFin under General, install it and restart Jellyfin. Next, open Dashboard → Plugins → AngelFin and configure AngelFin Settings → Connection with a Community device token. Manual zip installation and the source build are covered in the <a href="/installation/">installation guide</a>.</p></div>
+</section>
+<section class="qa">
+  <h3 class="qa-q">Is AngelFin available now?</h3>
+  <div class="qa-answer"><p>AngelFin is in active development. The plugin can be installed from the project's own repository today, but it is not in the official Jellyfin catalog; core playback, matching, preferences and caching are implemented, and generation and Community workflows are still evolving. See the <a href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener">plugin repository</a> for the current version, tested capabilities and known limitations.</p></div>
+</section>
+    </article>
+<aside class="page-aside" aria-label="At a glance and related pages">
+  <div class="aside-card">
+    <p class="aside-title">At a glance</p>
+    <ul class="aside-list"><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> 16 answers on filtering, privacy, pricing and setup</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Jellyfin 12.4 is the only supported platform</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Plugin is free and open source (MIT)</li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Playback validated primarily with Moonfin</li></ul>
+  </div>
+  <nav class="aside-card" aria-label="Related pages">
+    <p class="aside-title">Keep reading</p>
+    <div class="aside-links"><a href="/installation/">Installation guide <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/jellyfin-content-filter/">Jellyfin content filtering <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/jellyfin-profanity-filter/">Profanity mutes in Jellyfin <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/parental-controls/">Parental controls for families <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="/vidangel-alternative/">VidAngel alternative <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </nav>
+</aside>
+
+  </div>
+</div>
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-inner">
+      <div class="eyebrow" style="justify-content:center">Still have questions?</div>
+      <h2>See it running on your own library.</h2>
+      <p>Install the plugin on a Jellyfin 12.4 server, run a movie in report-only mode, and check the Activity view before enforcing anything.</p>
+      <div class="hero-ctas"><a class="btn btn-primary" href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> Get the plugin on GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-secondary" href="/installation/"> Installation guide </a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="/" aria-label="AngelFin home"><svg aria-hidden="true"><use href="#i-logo"/></svg><span>Angel<span class="fin">Fin</span></span></a>
+        <p>Community-powered content filtering for the movies you already love.</p>
+      </div>
+      <div class="footer-cols">
+        <nav class="footer-col" aria-label="Features">
+          <span class="footer-heading">Features</span>
+          <a href="/jellyfin-content-filter/">Jellyfin content filter</a>
+          <a href="/jellyfin-profanity-filter/">Profanity filter for Jellyfin</a>
+          <a href="/parental-controls/">Parental controls for families</a>
+          <a href="/vidangel-alternative/">VidAngel alternative</a>
+        </nav>
+        <nav class="footer-col" aria-label="Resources">
+          <span class="footer-heading">Resources</span>
+          <a href="/installation/">Installation guide</a>
+          <a href="/faq/">Frequently asked questions</a>
+          <a href="/#timeline-preview">Playback timeline preview</a>
+          <a href="https://github.com/chiappone/angelfin-plugin" target="_blank" rel="noopener">Plugin on GitHub</a>
+          <a href="https://github.com/chiappone/angelfin-plugin/releases" target="_blank" rel="noopener">Releases</a>
+        </nav>
+        <nav class="footer-col" aria-label="Project">
+          <span class="footer-heading">Project</span>
+          <a href="https://community.angelfin.app/" target="_blank" rel="noopener">AngelFin Community</a>
+          <a href="https://github.com/chiappone/angelfin-plugin#readme" target="_blank" rel="noopener">Plugin documentation</a>
+          <a href="https://github.com/chiappone/angelfin-plugin/blob/main/docs/ARCHITECTURE-v2.md" target="_blank" rel="noopener">Architecture</a>
+          <a href="https://github.com/chiappone/angelfin-plugin/issues" target="_blank" rel="noopener">Issues &amp; development</a>
+          <a href="https://github.com/chiappone/angelfin-site" target="_blank" rel="noopener">Website source</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> AngelFin.</span>
+      <span>Independent project · Not affiliated with Jellyfin, Plex, Moonfin or VidAngel.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
