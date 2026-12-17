@@ -1,6 +1,6 @@
 # AngelFin Community — Future Organic Search Strategy
 
-Status: **planning document only**. No changes were made to `angelfin-community` as part of the marketing-site SEO task. This describes how the Community platform (`https://community.angelfin.app`) could later become an organic acquisition channel through public, indexable movie and television filter pages.
+Status: **planning document only**. No changes were made to `angelfin-community` as part of the marketing-site SEO task. This describes how the Community platform (`https://angelfin.media`) could later become an organic acquisition channel through public, indexable movie and television filter pages.
 
 ## 1. Why the Community is the real long-tail opportunity
 
@@ -44,11 +44,11 @@ Television equivalents (`<show> season 1 profanity filter`) should wait until ep
 Recommended future canonical structure:
 
 ```
-https://community.angelfin.app/movies/{movie-slug}
-https://community.angelfin.app/movies/{movie-slug}/filters        (optional, filter list)
-https://community.angelfin.app/filters/{filterId}                 (canonical → movie page or self)
-https://community.angelfin.app/categories/{category}              (only when enough indexed movies)
-https://community.angelfin.app/browse/{letter-or-year}            (only if needed for crawl paths)
+https://angelfin.media/movies/{movie-slug}
+https://angelfin.media/movies/{movie-slug}/filters        (optional, filter list)
+https://angelfin.media/filters/{filterId}                 (canonical → movie page or self)
+https://angelfin.media/categories/{category}              (only when enough indexed movies)
+https://angelfin.media/browse/{letter-or-year}            (only if needed for crawl paths)
 ```
 
 Guidelines:
@@ -117,8 +117,8 @@ Required changes later (all server-side, no paid infrastructure beyond the exist
 
 - Add `src/app/sitemap.xml/route.ts` or Next's `sitemap.ts` (generated on the server) that queries only **currently indexable** movie pages, category hubs, static pages and filters with substantial unique content.
 - For large catalogs, split into a **sitemap index** (`/sitemap.xml`) with child sitemaps (`/sitemaps/movies-1.xml`, etc.), each ≤ 50k URLs and ≤ 50 MB uncompressed.
-- Each `<url>` includes `<loc>` (canonical, absolute `https://community.angelfin.app/...`) and `<lastmod>` taken from the latest approved revision's `createdAt`/updated timestamp (date only, W3C format). Do not set `lastmod` to build time.
-- Reference the sitemap from `https://community.angelfin.app/robots.txt` (`Sitemap:` line and `User-agent: *` rules). Because the Community app currently has no `robots.txt` route, add one as a Next.js route (`/robots.txt`) returning text/plain.
+- Each `<url>` includes `<loc>` (canonical, absolute `https://angelfin.media/...`) and `<lastmod>` taken from the latest approved revision's `createdAt`/updated timestamp (date only, W3C format). Do not set `lastmod` to build time.
+- Reference the sitemap from `https://angelfin.media/robots.txt` (`Sitemap:` line and `User-agent: *` rules). Because the Community app currently has no `robots.txt` route, add one as a Next.js route (`/robots.txt`) returning text/plain.
 - Revalidate the sitemap whenever an approval/revocation changes the indexable set (tag-based revalidation or short TTL cache).
 - Do not include `/drafts`, `/review`, `/account`, `/edit`, `/api` or filter pages that are canonicalized away.
 
@@ -167,7 +167,7 @@ Required changes later (all server-side, no paid infrastructure beyond the exist
 
 ## 11. Measurement
 
-- Google Search Console and Bing Webmaster Tools for the `community.angelfin.app` property: submitted vs indexed counts, impressions/CTR by page and query, Core Web Vitals.
+- Google Search Console and Bing Webmaster Tools for the `https://angelfin.media` property: submitted vs indexed counts, impressions/CTR by page and query, Core Web Vitals.
 - Track server-side: number of index-eligible pages, approval-to-index latency, and orphan pages (no internal links).
 - A/B the index threshold upward if indexed pages show low impressions/clicks over 4–8 weeks.
 
@@ -175,4 +175,4 @@ Required changes later (all server-side, no paid infrastructure beyond the exist
 
 - No changes to `angelfin-community` were made. Implementation requires a separate change set and review in that repository.
 - No TMDB/IMDb metadata is currently rendered on the marketing site, so no attribution obligations were added there.
-- The marketing site already links to `https://community.angelfin.app/` from the header, hero product card, pricing/community sections and footer.
+- The marketing site already links to `https://angelfin.media/` from the header, hero product card, pricing/community sections and footer.
